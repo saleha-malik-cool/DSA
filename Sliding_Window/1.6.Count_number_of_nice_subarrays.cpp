@@ -1,0 +1,45 @@
+/*
+Given an array of integers nums and an integer k. A continuous subarray is called nice if there are k odd numbers on it.
+
+Return the number of nice sub-arrays.
+
+ 
+
+Example 1:
+
+Input: nums = [1,1,2,1,1], k = 3
+Output: 2
+Explanation: The only sub-arrays with 3 odd numbers are [1,1,2,1] and [1,2,1,1].
+
+*/
+
+//CODE:
+class Solution {
+public:
+    int mostk(vector<int>& nums, int k) {
+        int n = nums.size();
+        int l = 0;
+        int r = 0;
+        int ans = 0;
+        int num =0;
+        while(r<n){
+            if(nums[r]%2 == 1){
+                num++;
+            }
+            while(num>k){
+                if(nums[l]%2==1){
+                    num--;
+                }
+                l++;
+            }
+            ans+=r-l+1;
+            r++;
+        }
+        return ans;
+
+    }
+
+    int numberOfSubarrays(vector<int>& nums, int k) {
+        return(mostk(nums,k) - mostk(nums,k-1));
+    }
+};
